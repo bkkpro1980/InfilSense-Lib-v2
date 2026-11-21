@@ -24,7 +24,7 @@ local Library = loadstring(game:HttpGet("https://github.com/bkkpro1980/InfilSens
 
 ## Documentation
 
-Documentation can be found [here](https://docs.infilsense.dpdns.org).
+Documentation can be found [here](https://docs.infilsense.com).
 
 ---
 
