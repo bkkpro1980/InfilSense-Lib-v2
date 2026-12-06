@@ -66,7 +66,12 @@ function Selection.create(tabObj, config, parentOverride)
 
 	local savedValue = nil
 	if shouldSave then
-		savedValue = ConfigManager.get("Settings")[commandId]
+		local settings = ConfigManager.get("Settings")
+		if isStartup and ConfigManager.get("Startup")[commandId] == true then
+			savedValue = settings[commandId]
+		elseif settings[commandId] ~= nil then
+			ConfigManager.set(commandId, nil, "Settings")
+		end
 	end
 
 	if State.values[commandId] == nil then
@@ -287,7 +292,7 @@ function Selection.create(tabObj, config, parentOverride)
 		button.MouseButton2Down:Connect(function()
 			local ownerKey = commandId .. "::bind"
 			tabObj:openMore(ownerKey, frame, function(moreScroll)
-				tabObj:buildContextMenu(moreScroll, commandId, isBindable, isStartup, executeCommand)
+				tabObj:buildContextMenu(moreScroll, commandId, isBindable, isStartup, executeCommand, nil, shouldSave)
 			end, function() img.ImageColor3 = Constants.Colors.muted end)
 			img.ImageColor3 = Constants.Colors.accent
 		end)

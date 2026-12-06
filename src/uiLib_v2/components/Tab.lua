@@ -408,7 +408,7 @@ function Tab.create(tabName, defaultPosition)
 		return true
 	end
 
-	function tabObj:buildContextMenu(moreScrollFrame, commandId, isBindable, isStartup, callback, updateTextFunc)
+	function tabObj:buildContextMenu(moreScrollFrame, commandId, isBindable, isStartup, callback, updateTextFunc, clearSavedValueOnStartupDisable)
 		local UIS = game:GetService("UserInputService")
 		local KeybindManager = require("@config/KeybindManager")
 
@@ -459,7 +459,12 @@ function Tab.create(tabName, defaultPosition)
 			local startupBtn = self:AddButton({
 				Info = { Title = "Toggle Startup" },
 				InternalInfo = { Toggle = true, UniqueCommandId = commandId .. "_startup" },
-				Callback = function(state) ConfigManager.set(commandId, state, "Startup") end
+				Callback = function(state)
+					ConfigManager.set(commandId, state, "Startup")
+					if state ~= true and clearSavedValueOnStartupDisable then
+						ConfigManager.set(commandId, nil, "Settings")
+					end
+				end
 			}, moreScrollFrame)
 			startupBtn.setVisualState(ConfigManager.get("Startup")[commandId] == true)
 		end
