@@ -181,7 +181,7 @@ Initial value used when no saved value exists. Use a single value for `SingleSel
 </ParamField>
 
 <ParamField path="Save" type="boolean" default="false">
-Persists the current selection value under `Settings[InternalInfo.UniqueCommandId]`. For multi-select selections, the saved value is an array. The saved value is restored on the next initialization.
+Restores the saved selection value from `Settings[InternalInfo.UniqueCommandId]` on initialization. Changes are written back only while **Toggle Startup** is enabled for this selection, which requires `InternalInfo.StartupAvailable = true`. For multi-select selections, the saved value is an array. Disabling Startup does not erase an existing saved value.
 </ParamField>
 
 <ParamField path="InternalInfo.SingleSelect" type="boolean" optional>
@@ -218,7 +218,7 @@ Clicking the parent row calls the main selection callback. Single-select passes 
 
 ## Saved selection + startup
 
-Use `Save = true` with `InternalInfo.UniqueCommandId` and `StartupAvailable = true` to persist the picker value and optionally run it during startup.
+Use `Save = true` with `InternalInfo.UniqueCommandId` and `StartupAvailable = true` to restore the picker value and optionally run it during startup. The saved value is restored whether or not Startup is enabled, but changes are persisted only while **Toggle Startup** is enabled.
 
 ### Single-select startup
 
@@ -263,7 +263,7 @@ features:AddOption({ Info = { Title = "Tracers" }, Value = "Tracers" })
 features:AddOption({ Info = { Title = "Chams" }, Value = "Chams" })
 ```
 
-When **Toggle Startup** is enabled, the startup preference is stored as `Startup[commandId] = true`. The picker value is stored separately under `Settings[commandId]`.
+When **Toggle Startup** is enabled, the startup preference is stored as `Startup[commandId] = true`, and changes to the picker value are stored separately under `Settings[commandId]`.
 
 For example, a multi-select configuration can contain:
 
@@ -275,7 +275,7 @@ Settings["features"] = {
 }
 ```
 
-On the next library initialization, the saved array is restored before the startup callback runs.
+On the next library initialization, the saved array is restored before the startup callback runs when Startup is enabled.
 
 ## Quick Commands
 

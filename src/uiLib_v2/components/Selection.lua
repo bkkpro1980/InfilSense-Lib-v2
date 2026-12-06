@@ -180,7 +180,7 @@ function Selection.create(tabObj, config, parentOverride)
 		State.values[commandId] = value
 		updateSelectionVisuals()
 		updateOptionButtonVisuals()
-		if shouldSave then
+		if shouldSave and isStartup and ConfigManager.get("Startup")[commandId] == true then
 			ConfigManager.set(commandId, value, "Settings")
 		end
 	end

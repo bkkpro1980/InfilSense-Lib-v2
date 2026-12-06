@@ -111,7 +111,7 @@ The library consumes that startup flag automatically for supported components:
 - **Single-select selections** execute their main callback with the restored value.
 - **Multi-select selections** execute their main callback with the restored array of values.
 
-For selections, opt into value persistence with `Save = true` (or `InternalInfo.Save = true`). Single-select values are stored under `Settings[commandId]` as one value; multi-select values are stored as an array. The startup preference remains under `Startup[commandId]`. If no saved value exists, `DefaultValue` is used. Picker selections should provide a stable `InternalInfo.UniqueCommandId` for persistence to work across runs. `SingleSelect` and `MultiSelect` cannot both be enabled. A selection defaults to single-select when `MultiSelect` is not enabled. Inputs and sliders currently expose the startup menu flag without automatically executing their callback from it during initialization.
+For selections, opt into saved-value restoration with `Save = true` (or `InternalInfo.Save = true`). Single-select values are stored under `Settings[commandId]` as one value; multi-select values are stored as an array. The startup preference remains under `Startup[commandId]`. Saved values are restored even when Startup is disabled, but selection changes are written back only while the **Toggle Startup** preference is enabled. If no saved value exists, `DefaultValue` is used. Picker selections should provide a stable `InternalInfo.UniqueCommandId` for persistence to work across runs. `SingleSelect` and `MultiSelect` cannot both be enabled. A selection defaults to single-select when `MultiSelect` is not enabled. Inputs and sliders currently expose the startup menu flag without automatically executing their callback from it during initialization.
 
 ## Saved sliders
 
@@ -138,7 +138,7 @@ The implementation also accepts `InternalInfo.Save = true` and `Settings = { sav
 
 ### Saved selection values
 
-Selections persist their current picker value independently of the startup preference. Single-select stores one value, while multi-select stores an array:
+Selections restore their saved picker value independently of the startup preference. Single-select stores one value, while multi-select stores an array. Changes are written only while the selection's **Toggle Startup** preference is enabled:
 
 ```lua
 local features = tab:AddSelection({
@@ -166,7 +166,7 @@ Startup["features"] = true
 Settings["features"] = { "ESP", "Tracers" }
 ```
 
-With startup enabled, the callback receives a copy of the restored array during initialization. When the user changes the selection, the new value replaces the saved value.
+With startup enabled, the callback receives a copy of the restored array during initialization. While Startup remains enabled, changing the selection replaces the saved value; when Startup is disabled, selection changes do not overwrite the saved value.
 
 ## Grid settings
 

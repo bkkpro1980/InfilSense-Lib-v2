@@ -370,7 +370,7 @@ function Tab.create(tabName, defaultPosition)
 		local hasRightRoom = (realTabPos.X + 200 + moreWidth <= screenW)
 		local hasLeftRoom = (realTabPos.X >= moreWidth)
 		local placeOnLeft = not hasRightRoom and hasLeftRoom
-		local xOffset = placeOnLeft and (-moreWidth - 4) or 204
+		local xOffset = placeOnLeft and -moreWidth or moreWidth
 
 		populateFunc(moreScroll)
 
